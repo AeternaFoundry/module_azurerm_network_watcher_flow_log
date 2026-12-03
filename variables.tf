@@ -72,6 +72,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.network_watcher_flow_logs : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.network_watcher_flow_logs : (
+        can(regex("^[^\\W_]$|^[^\\W_][\\w.\\-]{0,78}[\\w]$", v.name))
+      )
+    ])
+    error_message = "the name can be up to 80 characters long. It must begin with a word character, and it must end with a word character or with '_'. The name may contain word characters or '.', '-', '_'"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.network_watcher_flow_logs : (
         v.traffic_analytics == null || (can(regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", v.traffic_analytics.workspace_id)))
       )
     ])
@@ -101,6 +117,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 11 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 9 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
