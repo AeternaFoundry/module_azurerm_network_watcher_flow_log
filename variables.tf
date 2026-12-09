@@ -15,6 +15,11 @@ Optional:
     - location
     - tags
     - version
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
     - traffic_analytics (block):
         - enabled (required)
         - interval_in_minutes (optional)
@@ -37,6 +42,12 @@ EOT
       days    = number
       enabled = bool
     })
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
     traffic_analytics = optional(object({
       enabled               = bool
       interval_in_minutes   = optional(number)

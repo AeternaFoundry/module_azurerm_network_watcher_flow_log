@@ -16,6 +16,16 @@ resource "azurerm_network_watcher_flow_log" "network_watcher_flow_logs" {
     enabled = each.value.retention_policy.enabled
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "traffic_analytics" {
     for_each = each.value.traffic_analytics != null ? [each.value.traffic_analytics] : []
     content {
