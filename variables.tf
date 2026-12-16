@@ -99,6 +99,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.network_watcher_flow_logs : (
+        (can(regex("^(/[^/]+/[^/]+)+$", v.target_resource_id))) || (can(regex("^(/[^/]+/[^/]+)+$", v.target_resource_id))) || (can(regex("^(/[^/]+/[^/]+)+$", v.target_resource_id))) || (can(regex("^(/[^/]+/[^/]+)+$", v.target_resource_id)))
+      )
+    ])
+    error_message = "any of: must be a valid Azure resource ID; must be a valid Azure resource ID; must be a valid Azure resource ID; must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.network_watcher_flow_logs : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.storage_account_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.network_watcher_flow_logs : (
         v.traffic_analytics == null || (can(regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", v.traffic_analytics.workspace_id)))
       )
     ])
@@ -123,11 +139,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.network_watcher_flow_logs : (
+        v.location == null || (length(trimspace(v.location)) > 0)
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.network_watcher_flow_logs : (
         v.tags == null || (length(v.tags) <= 50)
       )
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 9 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
